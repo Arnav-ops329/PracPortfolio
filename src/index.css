@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-text: #FFFFFF;
+  --color-secondary-text: #B3B3B3;
+  
+  --color-accent-purple: #7F5AF0;
+  --color-accent-blue: #00D1FF;
+  --color-accent-violet: #A855F7;
+  --color-accent-cyan: #6EE7FF;
+  
+  --color-bg-deep: #050505;
+  --color-bg-dark: #0F0F0F;
+  --color-bg-card: #121212;
+
+  --font-inter: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-grotesk: 'Space Grotesk', sans-serif;
+  --font-outfit: 'Outfit', sans-serif;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050505;
+    color: #FFFFFF;
+  }
+  body {
+    background-color: #050505;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f23;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7F5AF0;
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-glow:hover {
+  border-color: rgba(127, 90, 240, 0.45);
+  box-shadow: 0 0 30px rgba(127, 90, 240, 0.18), 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel-glow-blue:hover {
+  border-color: rgba(0, 209, 255, 0.45);
+  box-shadow: 0 0 30px rgba(0, 209, 255, 0.18), 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Floating particles background container */
+.ambient-glow-purple {
+  background: radial-gradient(circle, rgba(127, 90, 240, 0.15) 0%, rgba(0,0,0,0) 70%);
+}
+
+.ambient-glow-blue {
+  background: radial-gradient(circle, rgba(0, 209, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.15); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.animate-drift {
+  animation: drift 15s ease-in-out infinite;
+}
+
+.animate-drift-reverse {
+  animation: drift 18s ease-in-out infinite reverse;
+}
+
+/* Text glow helpers */
+.text-glow-purple {
+  text-shadow: 0 0 15px rgba(127, 90, 240, 0.4);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 15px rgba(0, 209, 255, 0.4);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 15px rgba(110, 231, 255, 0.4);
+}
+
+/* Custom horizontal line glowing active indicator */
+.active-nav-line {
+  height: 2px;
+  background: linear-gradient(90deg, #7F5AF0, #00D1FF);
+  box-shadow: 0 0 10px rgba(127, 90, 240, 0.8), 0 0 2px rgba(0, 209, 255, 1);
+}
+
+/* Custom terminal font */
+.font-mono-code {
+  font-family: 'ui-monospace', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
